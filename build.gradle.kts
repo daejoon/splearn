@@ -28,27 +28,35 @@ repositories {
 val mockitoAgent: Configuration = configurations.create("mockitoAgent")
 
 dependencies {
+    // impl
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.security:spring-security-core")
 
+    //compile, runtime, develop
     compileOnly("org.projectlombok:lombok")
-    developmentOnly("org.springframework.boot:spring-boot-docker-compose")
     runtimeOnly("com.h2database:h2")
     runtimeOnly("com.mysql:mysql-connector-j")
+    developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 
+    // annotation
     annotationProcessor("org.projectlombok:lombok")
-    testAnnotationProcessor("org.projectlombok:lombok")
 
-    testCompileOnly("org.projectlombok:lombok")
+    // testImpl
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.junit-pioneer:junit-pioneer:2.3.0")
     testImplementation("org.mockito:mockito-core:5.23.0")
     testImplementation("com.tngtech.archunit:archunit-junit5:1.4.1")
 
+    // testCompile, testRuntime
+    testCompileOnly("org.projectlombok:lombok")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
+    // testAnnotation
+    testAnnotationProcessor("org.projectlombok:lombok")
+
+    // customize
     mockitoAgent("org.mockito:mockito-core:5.23.0") { isTransitive = false }
 }
 
